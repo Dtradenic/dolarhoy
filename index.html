@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Calculadora del dólar en Nicaragua: cuántos córdobas te da o te cobra cada banco y financiera hoy, con el tipo de cambio del día. Gratis.">
+<meta property="og:title" content="¿A cuánto está el dólar en Nicaragua?">
+<meta property="og:description" content="El tipo de cambio del dólar en cada banco y financiera, cada mañana. Gratis.">
+<meta property="og:image" content="https://dtradenic.github.io/dolarhoy/imagen.png">
+<meta property="og:url" content="https://dtradenic.github.io/dolarhoy/">
+<meta name="theme-color" content="#061B59">
+<link rel="icon" href="icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<title>Calculadora del dólar | Dólar Hoy Nicaragua</title>
+<style>
+:root{--marino:#061B59;--profundo:#003B91;--electrico:#0879E8;--cian:#00D5E8;--naranja:#FF8500;--blanco:#FFFFFF;--tinta:#0B1D4F;--gris:#5A6785}
+*{box-sizing:border-box;margin:0}
+body{font-family:Bahnschrift,"Barlow Semi Condensed","Segoe UI",sans-serif;background:var(--marino);color:var(--blanco);min-height:100vh;position:relative;overflow-x:hidden}
+.fondo{position:fixed;inset:0;z-index:0;pointer-events:none}
+main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:18px 16px 28px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.logo{width:38px;height:38px;border-radius:50%;background:var(--blanco);color:var(--marino);display:grid;place-items:center;font-weight:700;font-size:13px;letter-spacing:-.5px}
+header b{font-size:18px}
+h1{font-size:30px;line-height:1.08;text-align:center;font-weight:700}
+h1 span{color:var(--cian)}
+.fecha{display:table;margin:10px auto 18px;background:var(--blanco);color:var(--marino);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:6px 16px}
+.panel{background:var(--blanco);color:var(--tinta);border-radius:20px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.modo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.modo button{font:inherit;font-weight:700;font-size:17px;border:2px solid #D9E1F2;background:#F3F6FC;color:var(--gris);border-radius:14px;padding:12px 6px;cursor:pointer}
+.modo button[aria-pressed=true].v{background:var(--cian);border-color:var(--cian);color:var(--tinta)}
+.modo button[aria-pressed=true].c{background:var(--naranja);border-color:var(--naranja);color:var(--tinta)}
+label{display:block;font-size:15px;color:var(--gris);margin-bottom:6px}
+.monto{display:flex;align-items:center;border:2px solid #D9E1F2;border-radius:14px;padding:4px 6px 4px 14px;gap:8px}
+.monto:focus-within{border-color:var(--electrico)}
+.monto select{font:inherit;font-weight:700;font-size:20px;border:0;background:#EEF2FA;color:var(--tinta);border-radius:10px;padding:8px 6px}
+.monto input{font:inherit;font-weight:700;font-size:34px;border:0;outline:0;width:100%;color:var(--tinta);background:transparent;padding:4px 0}
+.mejor{margin-top:14px;border-radius:16px;padding:14px;text-align:center}
+.mejor.v{background:var(--cian)}.mejor.c{background:var(--naranja)}
+.mejor p{font-size:16px}
+.mejor strong{display:block;white-space:nowrap;font-size:44px;line-height:1.05;margin:4px 0}
+.mejor strong small{font-size:.45em;margin-right:8px}
+.mejor em{font-style:normal;font-weight:700}
+.ahorro{margin-top:8px;font-size:15px;color:var(--tinta)}
+h2{font-size:17px;margin:18px 0 6px;color:var(--gris);font-weight:600}
+ol{list-style:none;padding:0}
+li{display:flex;justify-content:space-between;align-items:center;padding:11px 4px;border-bottom:1px solid #E5EAF4;font-size:19px}
+li:last-child{border-bottom:0}
+li b{font-weight:700}
+li span{font-variant-numeric:tabular-nums}
+li .tc{display:block;font-size:13px;color:var(--gris);text-align:right}
+li.top span:first-child{font-weight:700}
+li.sin{color:var(--gris);font-size:16px}
+.ast{color:var(--naranja);font-weight:700}
+.oficial{display:flex;justify-content:space-between;align-items:center;margin-top:14px;border:2px solid var(--cian);border-radius:16px;padding:12px 14px;background:rgba(0,59,145,.55)}
+.oficial p{font-weight:700;font-size:16px}.oficial p small{display:block;font-weight:400;font-size:12px;opacity:.85}
+.oficial b{color:var(--cian);font-size:28px;white-space:nowrap}.oficial b small{font-size:.5em;margin-right:6px}
+.pie{margin-top:16px;text-align:center;font-size:13px;line-height:1.45;opacity:.9}
+.pie b{color:var(--cian)}
+.fb{display:block;margin:16px auto 0;text-align:center;background:var(--blanco);color:var(--marino);font-weight:700;text-decoration:none;border-radius:99px;padding:12px;font-size:15px;max-width:320px}
+</style>
+</head>
+<body>
+<svg class="fondo" viewBox="0 0 400 860" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <path d="M-40 150 C 120 90, 260 210, 460 110" stroke="#003B91" stroke-width="70" fill="none" opacity=".55"/>
+  <path d="M-40 520 C 140 430, 250 620, 460 500" stroke="#0879E8" stroke-width="40" fill="none" opacity=".25"/>
+  <path d="M-40 760 C 120 700, 280 830, 460 720" stroke="#003B91" stroke-width="90" fill="none" opacity=".5"/>
+  <path d="M-20 300 C 120 250, 280 360, 420 280" stroke="#00D5E8" stroke-width="2" fill="none" opacity=".6"/>
+  <path d="M-20 640 C 140 600, 260 700, 420 620" stroke="#FF8500" stroke-width="2" fill="none" opacity=".7"/>
+  <circle cx="30" cy="40" r="34" stroke="#0879E8" stroke-width="2" fill="none" opacity=".5"/>
+</svg>
+<main>
+  <header><div class="logo">US$</div><b>Dólar Hoy Nicaragua</b></header>
+  <h1>Calculadora del <span>dólar</span> en Nicaragua</h1>
+  <div class="fecha" id="fecha"></div>
+
+  <section class="panel">
+    <div class="modo" role="group" aria-label="Qué querés hacer">
+      <button class="v" id="bv" aria-pressed="true">Vendo dólares</button>
+      <button class="c" id="bc" aria-pressed="false">Compro dólares</button>
+    </div>
+    <label for="monto" id="pregunta"></label>
+    <div class="monto">
+      <select id="moneda" aria-label="Moneda"><option value="usd">US$</option><option value="nio">C$</option></select>
+      <input id="monto" inputmode="decimal" value="100" autocomplete="off">
+    </div>
+    <div class="mejor" id="mejor"></div>
+    <h2 id="titulolista"></h2>
+    <ol id="lista"></ol>
+  </section>
+
+  <div class="oficial"><p>Tipo de cambio oficial<small>Banco Central de Nicaragua</small></p><b id="ofi"></b></div>
+  <p class="pie" id="pie"></p>
+  <a class="fb" href="https://www.facebook.com/DolarHoyNicaragua">Seguinos en Facebook</a>
+</main>
+<script src="tasas.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const f2=v=>v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+let modo="v";
+$("fecha").textContent=TASAS.fecha;
+$("ofi").innerHTML=`<small>C$</small>${TASAS.oficial.toFixed(4)}`;
+const conTasa=TASAS.entidades.filter(e=>e.compra!=null&&e.venta!=null);
+const sin=TASAS.entidades.filter(e=>!(e.compra!=null&&e.venta!=null));
+const hayAnt=conTasa.some(e=>e.anterior);
+$("pie").innerHTML=(hayAnt?'<span class="ast">*</span> Del día anterior: no actualizó hoy su página.<br>':'')+
+ 'Tipo de cambio confirmado hoy en la página de cada entidad. Puede cambiar durante el día: <b>confirmá antes de ir</b>. No cambiamos dinero.';
+
+function calcular(){
+  const usd=$("moneda").value==="usd";
+  const m=parseFloat(($("monto").value||"").replace(/,/g,""))||0;
+  const v=modo==="v";
+  $("pregunta").textContent=v?(usd?"¿Cuántos dólares vas a vender?":"¿Cuántos córdobas querés recibir?")
+                             :(usd?"¿Cuántos dólares vas a comprar?":"¿Cuántos córdobas tenés para comprar dólares?");
+  // resultado de cada entidad, en la moneda contraria
+  const filas=conTasa.map(e=>{
+    const t=v?e.compra:e.venta;
+    const r=usd?m*t:m/t;           // usd: C$ que recibís/pagás · nio: US$ que necesitás/obtenés
+    return {e,t,r};
+  });
+  // qué es "mejor": vendiendo, más C$ por tus US$ (o menos US$ para tus C$); comprando, pagar menos C$ (o más US$ por tus C$)
+  const masEsMejor=(v&&usd)||(!v&&!usd);
+  filas.sort((a,b)=>masEsMejor?b.r-a.r:a.r-b.r);
+  const hoy=filas.filter(x=>!x.e.anterior);
+  const best=hoy[0], worst=hoy[hoy.length-1];
+  const sig=usd?"C$":"US$";
+  const verbo=v?(usd?"te da":"te pide"):(usd?"te cobra":"te da");
+  $("mejor").className="mejor "+modo;
+  $("mejor").innerHTML=`<p>${best.e.nombre} ${verbo}</p><strong><small>${sig}</small>${f2(best.r)}</strong>
+    <p>a <em>C$ ${f2(best.t)}</em> por dólar</p>
+    ${m>0&&hoy.length>1?`<p class="ahorro">${masEsMejor?`Son <b>${sig} ${f2(Math.abs(best.r-worst.r))}</b> más que en ${worst.e.nombre}`:`Te ahorrás <b>${sig} ${f2(Math.abs(best.r-worst.r))}</b> frente a ${worst.e.nombre}`}</p>`:""}`;
+  $("titulolista").textContent=`Lo que ${verbo} cada uno`;
+  $("lista").innerHTML=filas.map(x=>`<li class="${x===best?"top":""}"><span>${x.e.nombre}${x.e.anterior?'<span class="ast">*</span>':""}</span>
+     <span><b>${sig} ${f2(x.r)}</b><span class="tc">a C$ ${f2(x.t)}</span></span></li>`).join("")+
+    sin.map(e=>`<li class="sin"><span>${e.nombre}</span><span>Sin confirmar hoy</span></li>`).join("");
+}
+$("bv").onclick=()=>{modo="v";$("bv").setAttribute("aria-pressed","true");$("bc").setAttribute("aria-pressed","false");calcular()};
+$("bc").onclick=()=>{modo="c";$("bc").setAttribute("aria-pressed","true");$("bv").setAttribute("aria-pressed","false");calcular()};
+$("monto").oninput=calcular;$("moneda").onchange=calcular;
+if(location.hash.startsWith("#compra"))$("bc").click();else calcular();
+</script>
+</body>
+</html>
