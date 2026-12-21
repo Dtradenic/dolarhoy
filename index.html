@@ -10,135 +10,211 @@
 <meta property="og:url" content="https://dtradenic.github.io/dolarhoy/">
 <meta name="theme-color" content="#061B59">
 <link rel="icon" href="icono.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
 <title>¿A cuánto está el dólar hoy en Nicaragua? Calculadora por banco | Dólar Hoy Nicaragua</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow+Semi+Condensed:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--marino:#061B59;--profundo:#003B91;--electrico:#0879E8;--cian:#00D5E8;--naranja:#FF8500;--blanco:#FFFFFF;--tinta:#0B1D4F;--gris:#5A6785}
-*{box-sizing:border-box;margin:0}
-body{font-family:Bahnschrift,"Barlow Semi Condensed","Segoe UI",sans-serif;background:var(--marino);color:var(--blanco);min-height:100vh;position:relative;overflow-x:hidden}
-.fondo{position:fixed;inset:0;z-index:0;pointer-events:none}
-main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:18px 16px 28px}
-header{display:flex;align-items:center;gap:12px;margin-bottom:18px}
-.logo{width:48px;height:48px;border-radius:50%;display:block;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 4px 12px rgba(0,0,0,.35)}
-header b{display:block;font-size:19px;line-height:1.1}header small{display:block;font-size:13px;opacity:.8;margin-top:2px}
-h1{font-size:32px;line-height:1.05;text-align:center;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
-.sub{text-align:center;font-size:16px;line-height:1.3;opacity:.92;margin:8px auto 0;max-width:330px;text-wrap:balance}
-h1 span{color:var(--cian)}
-.fecha{display:table;margin:10px auto 18px;background:var(--blanco);color:var(--marino);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:6px 16px}
-.panel{background:var(--blanco);color:var(--tinta);border-radius:20px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.modo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
-.modo button{font:inherit;font-weight:700;font-size:17px;border:2px solid #D9E1F2;background:#F3F6FC;color:var(--gris);border-radius:14px;padding:12px 6px;cursor:pointer}
-.modo button[aria-pressed=true].v{background:var(--cian);border-color:var(--cian);color:var(--tinta)}
-.modo button[aria-pressed=true].c{background:var(--naranja);border-color:var(--naranja);color:var(--tinta)}
-label{display:block;font-size:15px;color:var(--gris);margin-bottom:6px}
-.monto{display:flex;align-items:center;border:2px solid #D9E1F2;border-radius:14px;padding:4px 6px 4px 14px;gap:8px}
-.monto:focus-within{border-color:var(--electrico)}
-.monto select{font:inherit;font-weight:700;font-size:20px;border:0;background:#EEF2FA;color:var(--tinta);border-radius:10px;padding:8px 6px}
-.monto input{font:inherit;font-weight:700;font-size:34px;border:0;outline:0;width:100%;color:var(--tinta);background:transparent;padding:4px 0}
-.mejor{margin-top:14px;border-radius:16px;padding:14px;text-align:center}
-.mejor.v{background:var(--cian)}.mejor.c{background:var(--naranja)}
-.mejor p{font-size:16px}
-.mejor strong{display:block;white-space:nowrap;font-size:44px;line-height:1.05;margin:4px 0}
-.mejor strong small{font-size:.45em;margin-right:8px}
-.mejor em{font-style:normal;font-weight:700}
-.ahorro{margin-top:8px;font-size:15px;color:var(--tinta)}
-h2{font-size:17px;margin:18px 0 6px;color:var(--gris);font-weight:600}
-ol{list-style:none;padding:0}
-li{display:flex;justify-content:space-between;align-items:center;padding:11px 4px;border-bottom:1px solid #E5EAF4;font-size:19px}
-li:last-child{border-bottom:0}
-li b{font-weight:700}
-li span{font-variant-numeric:tabular-nums}
-li .tc{display:block;font-size:13px;color:var(--gris);text-align:right}
-li.top span:first-child{font-weight:700}
-li.sin{color:var(--gris);font-size:16px}
-.ast{color:var(--naranja);font-weight:700}
-.oficial{display:flex;justify-content:space-between;align-items:center;margin-top:14px;border:2px solid var(--cian);border-radius:16px;padding:12px 14px;background:rgba(0,59,145,.55)}
-.oficial p{font-weight:700;font-size:16px}.oficial p small{display:block;font-weight:400;font-size:12px;opacity:.85}
-.oficial b{color:var(--cian);font-size:28px;white-space:nowrap}.oficial b small{font-size:.5em;margin-right:6px}
-.pie{margin-top:16px;text-align:center;font-size:13px;line-height:1.45;opacity:.9}
-.pie b{color:var(--cian)}
-.fb{display:block;margin:16px auto 0;text-align:center;background:var(--blanco);color:var(--marino);font-weight:700;text-decoration:none;border-radius:99px;padding:12px;font-size:15px;max-width:320px}
+:root{
+  --marino:#061B59;--profundo:#003B91;--electrico:#0879E8;--cian:#00D5E8;--naranja:#FF8500;--blanco:#FFFFFF;
+  --suave:rgba(255,255,255,.72);--tenue:rgba(255,255,255,.18);
+  --display:"Bahnschrift Condensed","Barlow Condensed","Arial Narrow",sans-serif;
+  --texto:"Bahnschrift SemiCondensed","Barlow Semi Condensed","Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--marino)}
+body{font-family:var(--texto);color:var(--blanco);min-height:100vh;position:relative;overflow-x:hidden;line-height:1.35}
+.fondo{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.pagina{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:20px 20px 40px}
+
+/* marca */
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--blanco)}
+.marca img{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+.marca span{font-family:var(--display);font-weight:700;font-size:23px;letter-spacing:.01em;white-space:nowrap}
+
+/* la frase */
+.frase{margin-top:34px}
+.pregunta{font-family:var(--display);font-weight:700;font-size:clamp(46px,13vw,92px);line-height:.92;letter-spacing:-.01em}
+.pregunta button,.pregunta input{font:inherit;color:inherit;background:none;border:0;letter-spacing:inherit}
+.verbo{cursor:pointer;border-bottom:.07em solid currentColor !important;padding:0 .04em;transition:color .2s}
+.verbo.v{color:var(--cian)}.verbo.c{color:var(--naranja)}
+.cant{width:4.2ch;border-bottom:.07em solid var(--tenue) !important;outline:0;text-align:center;padding:0;caret-color:var(--cian)}
+.cant:focus{border-bottom-color:var(--blanco) !important}
+.unidad{cursor:pointer;border-bottom:.07em dotted var(--tenue) !important}
+.unidad:disabled{cursor:default;border-bottom-color:transparent !important}
+.ayuda{margin-top:14px;font-size:16px;color:var(--suave)}
+.ayuda b{color:var(--blanco);font-weight:600}
+
+.respuesta{margin-top:30px;padding-top:22px;border-top:2px solid var(--tenue)}
+.respuesta p{font-size:19px;color:var(--suave)}
+.respuesta .quien{font-size:22px;color:var(--blanco);font-weight:600}
+.monto{display:block;font-family:var(--display);font-weight:700;font-size:clamp(64px,21vw,128px);line-height:.95;margin:4px 0 6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.monto small{font-size:.38em;margin-right:.18em;font-weight:500}
+.respuesta.v .monto{color:var(--cian)}.respuesta.c .monto{color:var(--naranja)}
+.respuesta .dif b{color:var(--blanco);font-weight:600}
+
+/* la regla */
+.regla{margin-top:54px}
+.regla h2{font-family:var(--display);font-weight:700;font-size:34px;line-height:1}
+.regla .dia{margin-top:6px;font-size:17px;color:var(--blanco);font-weight:600}
+.regla .lee{margin-top:8px;font-size:16px;color:var(--suave);max-width:46ch}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 18px;margin:18px 0 6px;font-size:15px;color:var(--suave)}
+.leyenda i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.leyenda .o{width:3px;height:16px;border-radius:2px;background:var(--blanco);vertical-align:-3px}
+.filas{position:relative;margin-top:14px}
+.fila{display:grid;grid-template-columns:84px 1fr;align-items:center;min-height:58px;border-top:1px solid var(--tenue)}
+.fila:last-child{border-bottom:1px solid var(--tenue)}
+.nombre{font-family:var(--display);font-weight:700;font-size:22px}
+.pista{position:relative;height:58px;margin:0 18px}
+.oficial{position:absolute;top:-1px;bottom:-1px;width:2px;background:var(--blanco);opacity:.85;z-index:0}
+.tramo{position:absolute;top:20px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--cian),var(--naranja));opacity:.45}
+.punto{position:absolute;top:22px;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;z-index:1;transition:left .9s cubic-bezier(.2,.8,.2,1)}
+.punto.cp{background:var(--cian)}.punto.vt{background:var(--naranja)}
+.punto.mejor{width:20px;height:20px;margin:-10px 0 0 -10px;box-shadow:0 0 0 4px rgba(255,255,255,.95)}
+.punto.ant{background:transparent;border:3px solid currentColor}
+.punto.cp.ant{color:var(--cian)}.punto.vt.ant{color:var(--naranja)}
+.cifra{position:absolute;top:34px;transform:translateX(-50%);font-size:14px;font-variant-numeric:tabular-nums;color:var(--suave);white-space:nowrap;transition:left .9s cubic-bezier(.2,.8,.2,1)}
+.cifra.mejor{color:var(--blanco);font-weight:600}
+.sin{font-size:16px;color:var(--suave)}
+.eje{display:grid;grid-template-columns:84px 1fr;font-size:13px;color:var(--suave);margin-top:6px}
+.eje div{position:relative;height:18px;margin:0 18px}
+.eje div span{position:absolute;transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.eje .ofi{color:var(--blanco);font-weight:600}
+
+.nota{margin-top:34px;font-size:15px;color:var(--suave);max-width:60ch}
+.nota b{color:var(--cian);font-weight:600}
+.nota .ast{color:var(--naranja);font-weight:600}
+.pie{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;font-size:15px}
+.pie a{color:var(--blanco);font-weight:600;text-underline-offset:4px}
+.pie span{color:var(--suave)}
+
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--cian);outline-offset:4px;border-radius:4px}
+
+@media (min-width:900px){
+  .cuerpo{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:start}
+  .regla{margin-top:40px}
+  .fila,.eje{grid-template-columns:96px 1fr}
+}
+@media (prefers-reduced-motion:reduce){.punto,.cifra{transition:none}}
 </style>
 </head>
 <body>
-<svg class="fondo" viewBox="0 0 400 860" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <path d="M-40 150 C 120 90, 260 210, 460 110" stroke="#003B91" stroke-width="70" fill="none" opacity=".55"/>
-  <path d="M-40 520 C 140 430, 250 620, 460 500" stroke="#0879E8" stroke-width="40" fill="none" opacity=".25"/>
-  <path d="M-40 760 C 120 700, 280 830, 460 720" stroke="#003B91" stroke-width="90" fill="none" opacity=".5"/>
-  <path d="M-20 300 C 120 250, 280 360, 420 280" stroke="#00D5E8" stroke-width="2" fill="none" opacity=".6"/>
-  <path d="M-20 640 C 140 600, 260 700, 420 620" stroke="#FF8500" stroke-width="2" fill="none" opacity=".7"/>
+<svg class="fondo" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <path d="M-100 120 C 300 20, 700 260, 1300 80" stroke="#003B91" stroke-width="140" fill="none" opacity=".55"/>
+  <path d="M-100 780 C 300 640, 800 900, 1300 700" stroke="#003B91" stroke-width="180" fill="none" opacity=".5"/>
+  <path d="M-100 470 C 350 400, 800 560, 1300 430" stroke="#0879E8" stroke-width="60" fill="none" opacity=".12"/>
+  <path d="M-60 250 C 340 180, 760 330, 1260 230" stroke="#00D5E8" stroke-width="1.5" fill="none" opacity=".45"/>
+  <path d="M-60 640 C 360 590, 760 720, 1260 610" stroke="#FF8500" stroke-width="1.5" fill="none" opacity=".55"/>
 </svg>
-<main>
-  <header><img class="logo" src="icono.png" alt="Dólar Hoy Nicaragua" width="48" height="48"><div><b>Dólar Hoy Nicaragua</b><small>El tipo de cambio del dólar, cada mañana</small></div></header>
-  <h1>¿A cuánto está el <span>dólar</span> hoy en Nicaragua?</h1>
-  <p class="sub">Calculá cuánto te da o te cobra cada banco y financiera.</p>
-  <div class="fecha" id="fecha"></div>
 
-  <section class="panel">
-    <div class="modo" role="group" aria-label="Qué querés hacer">
-      <button class="v" id="bv" aria-pressed="true">Vendo dólares</button>
-      <button class="c" id="bc" aria-pressed="false">Compro dólares</button>
-    </div>
-    <label for="monto" id="pregunta"></label>
-    <div class="monto">
-      <select id="moneda" aria-label="Moneda"><option value="usd">US$</option><option value="nio">C$</option></select>
-      <input id="monto" inputmode="decimal" value="100" autocomplete="off">
-    </div>
-    <div class="mejor" id="mejor"></div>
-    <h2 id="titulolista"></h2>
-    <ol id="lista"></ol>
-  </section>
+<div class="pagina">
+  <a class="marca" href="https://www.facebook.com/DolarHoyNicaragua"><img src="icono.png" alt=""><span>Dólar Hoy Nicaragua</span></a>
 
-  <div class="oficial"><p>Tipo de cambio oficial<small>Banco Central de Nicaragua</small></p><b id="ofi"></b></div>
-  <p class="pie" id="pie"></p>
-  <a class="fb" href="https://www.facebook.com/DolarHoyNicaragua">Seguinos en Facebook</a>
-</main>
+  <div class="cuerpo">
+    <section class="frase" aria-label="Calculadora">
+      <h1 class="pregunta">
+        Quiero <button class="verbo v" id="verbo" aria-label="Cambiar entre vender y comprar">vender</button><br>
+        <span id="armado"></span>
+      </h1>
+      <p class="ayuda" id="ayuda"></p>
+
+      <div class="respuesta v" id="respuesta" aria-live="polite"></div>
+    </section>
+
+    <section class="regla" aria-labelledby="treg">
+      <h2 id="treg">La regla del día</h2>
+      <p class="dia" id="fecha"></p>
+      <p class="lee">Cada punto cian es lo que te pagan por un dólar y cada punto naranja lo que te cobran. Mientras más cerca están, menos se queda el banco.</p>
+      <div class="leyenda"><span><i style="background:var(--cian)"></i>Te compran</span><span><i style="background:var(--naranja)"></i>Te venden</span><span><i class="o"></i>Oficial del BCN</span></div>
+      <div class="filas" id="filas"></div>
+      <div class="eje"><i></i><div id="eje"></div></div>
+    </section>
+  </div>
+
+  <p class="nota" id="nota"></p>
+  <div class="pie"><a href="https://www.facebook.com/DolarHoyNicaragua">Cada mañana en Facebook</a><span>Solo informamos: no cambiamos dinero.</span></div>
+</div>
+
 <script src="tasas.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const f2=v=>v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
-let modo="v";
-$("fecha").textContent=TASAS.fecha;
-$("ofi").innerHTML=`<small>C$</small>${TASAS.oficial.toFixed(4)}`;
-const conTasa=TASAS.entidades.filter(e=>e.compra!=null&&e.venta!=null);
-const sin=TASAS.entidades.filter(e=>!(e.compra!=null&&e.venta!=null));
-const hayAnt=conTasa.some(e=>e.anterior);
-$("pie").innerHTML=(hayAnt?'<span class="ast">*</span> Del día anterior: no actualizó hoy su página.<br>':'')+
- 'Tipo de cambio confirmado hoy en la página de cada entidad. Puede cambiar durante el día: <b>confirmá antes de ir</b>. No cambiamos dinero.';
+const ok=e=>e.compra!=null&&e.venta!=null;
+const con=TASAS.entidades.filter(ok), hoy=con.filter(e=>!e.anterior), sin=TASAS.entidades.filter(e=>!ok(e));
+let modo="v", conCordobas=false, monto=100;
 
-function calcular(){
-  const usd=$("moneda").value==="usd";
-  const m=parseFloat(($("monto").value||"").replace(/,/g,""))||0;
+$("fecha").textContent=TASAS.fecha+".";
+
+/* ---------- la frase ---------- */
+function armar(){
   const v=modo==="v";
-  $("pregunta").textContent=v?(usd?"¿Cuántos dólares vas a vender?":"¿Cuántos córdobas querés recibir?")
-                             :(usd?"¿Cuántos dólares vas a comprar?":"¿Cuántos córdobas tenés para comprar dólares?");
-  // resultado de cada entidad, en la moneda contraria
-  const filas=conTasa.map(e=>{
-    const t=v?e.compra:e.venta;
-    const r=usd?m*t:m/t;           // usd: C$ que recibís/pagás · nio: US$ que necesitás/obtenés
-    return {e,t,r};
-  });
-  // qué es "mejor": vendiendo, más C$ por tus US$ (o menos US$ para tus C$); comprando, pagar menos C$ (o más US$ por tus C$)
-  const masEsMejor=(v&&usd)||(!v&&!usd);
-  filas.sort((a,b)=>masEsMejor?b.r-a.r:a.r-b.r);
-  const hoy=filas.filter(x=>!x.e.anterior);
-  const best=hoy[0], worst=hoy[hoy.length-1];
-  const sig=usd?"C$":"US$";
-  const verbo=v?(usd?"te da":"te pide"):(usd?"te cobra":"te da");
-  $("mejor").className="mejor "+modo;
-  $("mejor").innerHTML=`<p>${best.e.nombre} ${verbo}</p><strong><small>${sig}</small>${f2(best.r)}</strong>
-    <p>a <em>C$ ${f2(best.t)}</em> por dólar</p>
-    ${m>0&&hoy.length>1?`<p class="ahorro">${masEsMejor?`Son <b>${sig} ${f2(Math.abs(best.r-worst.r))}</b> más que en ${worst.e.nombre}`:`Te ahorrás <b>${sig} ${f2(Math.abs(best.r-worst.r))}</b> frente a ${worst.e.nombre}`}</p>`:""}`;
-  $("titulolista").textContent=`Lo que ${verbo} cada uno`;
-  $("lista").innerHTML=filas.map(x=>`<li class="${x===best?"top":""}"><span>${x.e.nombre}${x.e.anterior?'<span class="ast">*</span>':""}</span>
-     <span><b>${sig} ${f2(x.r)}</b><span class="tc">a C$ ${f2(x.t)}</span></span></li>`).join("")+
-    sin.map(e=>`<li class="sin"><span>${e.nombre}</span><span>Sin confirmar hoy</span></li>`).join("");
+  $("verbo").textContent=v?"vender":"comprar";
+  $("verbo").className="verbo "+modo;
+  const campo=`<input class="cant" id="cant" inputmode="decimal" value="${monto}" aria-label="Cantidad" style="width:${Math.max(2,String(monto).length)+0.6}ch">`;
+  if(!v&&conCordobas) $("armado").innerHTML=`dólares con ${campo} <button class="unidad" id="unidad">córdobas</button>`;
+  else $("armado").innerHTML=`${campo} <button class="unidad" id="unidad" ${v?"disabled":""}>dólares</button>`;
+  $("ayuda").innerHTML=v?"Tocá <b>vender</b> para cambiar a comprar, o el número para escribir otro."
+    :(conCordobas?"Tocá <b>córdobas</b> para calcular por dólares.":"Tocá <b>dólares</b> si querés calcular con los córdobas que tenés.");
+  const c=$("cant");
+  c.oninput=()=>{monto=parseFloat(c.value.replace(/,/g,""))||0;c.style.width=Math.max(2,c.value.length)+0.6+"ch";responder()};
+  c.onfocus=()=>c.select();
+  $("unidad").onclick=()=>{if(modo==="c"){conCordobas=!conCordobas;monto=conCordobas?5000:100;armar();}};
+  responder();
 }
-$("bv").onclick=()=>{modo="v";$("bv").setAttribute("aria-pressed","true");$("bc").setAttribute("aria-pressed","false");calcular()};
-$("bc").onclick=()=>{modo="c";$("bc").setAttribute("aria-pressed","true");$("bv").setAttribute("aria-pressed","false");calcular()};
-$("monto").oninput=calcular;$("monto").onfocus=e=>e.target.select();$("moneda").onchange=calcular;
-if(location.hash.startsWith("#compra"))$("bc").click();else calcular();
+$("verbo").onclick=()=>{modo=modo==="v"?"c":"v";conCordobas=false;monto=100;armar();marcar()};
+
+function responder(){
+  const v=modo==="v", cord=!v&&conCordobas;
+  const filas=hoy.map(e=>{const t=v?e.compra:e.venta;return{e,t,r:cord?monto/t:monto*t}});
+  const mejorEsMas=v||cord;
+  filas.sort((a,b)=>mejorEsMas?b.r-a.r:a.r-b.r);
+  const m=filas[0], p=filas[filas.length-1], sig=cord?"US$":"C$";
+  const verbo=v?"te da":(cord?"te da":"te cobra");
+  const dif=Math.abs(m.r-p.r);
+  $("respuesta").className="respuesta "+modo;
+  $("respuesta").innerHTML=monto>0?`
+    <p class="quien">${m.e.nombre} ${verbo}</p>
+    <span class="monto"><small>${sig}</small>${f2(m.r)}</span>
+    <p>A C$ ${f2(m.t)} por dólar.</p>
+    <p class="dif">${mejorEsMas?`Son <b>${sig} ${f2(dif)} más</b> que en ${p.e.nombre}, el que ${v?"menos paga":"menos da"}.`
+                              :`Te ahorrás <b>${sig} ${f2(dif)}</b> frente a ${p.e.nombre}, el que más cobra.`}</p>`
+    :`<p class="quien">Escribí cuántos ${cord?"córdobas":"dólares"} y te decimos dónde conviene.</p>`;
+}
+
+/* ---------- la regla ---------- */
+const todos=con.flatMap(e=>[e.compra,e.venta]);
+const lo=Math.floor((Math.min(...todos)-.05)*10)/10, hi=Math.ceil((Math.max(...todos)+.05)*10)/10;
+const pct=x=>((x-lo)/(hi-lo)*100).toFixed(2)+"%";
+const mc=Math.max(...hoy.map(e=>e.compra)), mv=Math.min(...hoy.map(e=>e.venta));
+const orden=[...con].sort((a,b)=>b.compra-a.compra||a.venta-b.venta);
+const ofi=pct(TASAS.oficial);
+$("filas").innerHTML=orden.map(e=>{
+  const a=e.anterior?" ant":"", bc=!e.anterior&&e.compra===mc?" mejor":"", bv=!e.anterior&&e.venta===mv?" mejor":"";
+  const ast=e.anterior?'<span style="color:var(--naranja)">*</span>':"";
+  return `<div class="fila"><span class="nombre">${e.nombre}${ast}</span><div class="pista" data-c="${pct(e.compra)}" data-v="${pct(e.venta)}">
+    <i class="oficial" style="left:${ofi}"></i>
+    <i class="tramo" style="left:${pct(e.compra)};width:calc(${pct(e.venta)} - ${pct(e.compra)})"></i>
+    <i class="punto cp${a}${bc}" style="left:${ofi}" title="Te compran a C$ ${f2(e.compra)}"></i>
+    <i class="punto vt${a}${bv}" style="left:${ofi}" title="Te venden a C$ ${f2(e.venta)}"></i>
+    <span class="cifra cp${bc}" style="left:${ofi}">${f2(e.compra)}</span>
+    <span class="cifra vt${bv}" style="left:${ofi}">${f2(e.venta)}</span>
+  </div></div>`}).join("")+
+  sin.map(e=>`<div class="fila"><span class="nombre">${e.nombre}</span><span class="sin">Sin confirmar hoy, consultá al banco</span></div>`).join("");
+let ticks="";for(let x=Math.ceil(lo*10)/10;x<=hi+1e-9;x+=.2)ticks+=`<span style="left:${pct(x)}">${x.toFixed(2)}</span>`;
+$("eje").innerHTML=ticks+`<span class="ofi" style="left:${ofi};top:18px">${TASAS.oficial.toFixed(4)} oficial</span>`;
+$("eje").style.height="38px";
+
+function marcar(){ // los puntos salen del oficial hacia su lugar (una sola vez al cargar)
+  document.querySelectorAll(".pista").forEach(p=>{
+    p.querySelector(".punto.cp").style.left=p.dataset.c;p.querySelector(".punto.vt").style.left=p.dataset.v;
+    p.querySelector(".cifra.cp").style.left=p.dataset.c;p.querySelector(".cifra.vt").style.left=p.dataset.v;
+  });
+}
+requestAnimationFrame(()=>requestAnimationFrame(marcar));
+
+const hayAnt=con.some(e=>e.anterior);
+$("nota").innerHTML=(hayAnt?'<span class="ast">*</span> Del día anterior: no actualizó hoy su página. ':'')+
+  "Córdobas por cada dólar, confirmados hoy en la página de cada banco y financiera. Puede cambiar durante el día: <b>confirmá antes de ir</b>.";
+armar();
 </script>
 </body>
 </html>
