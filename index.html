@@ -12,17 +12,18 @@
 <link rel="icon" href="icono.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
-<title>Calculadora del dólar | Dólar Hoy Nicaragua</title>
+<title>¿A cuánto está el dólar hoy en Nicaragua? Calculadora por banco | Dólar Hoy Nicaragua</title>
 <style>
 :root{--marino:#061B59;--profundo:#003B91;--electrico:#0879E8;--cian:#00D5E8;--naranja:#FF8500;--blanco:#FFFFFF;--tinta:#0B1D4F;--gris:#5A6785}
 *{box-sizing:border-box;margin:0}
 body{font-family:Bahnschrift,"Barlow Semi Condensed","Segoe UI",sans-serif;background:var(--marino);color:var(--blanco);min-height:100vh;position:relative;overflow-x:hidden}
 .fondo{position:fixed;inset:0;z-index:0;pointer-events:none}
 main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:18px 16px 28px}
-header{display:flex;align-items:center;gap:10px;margin-bottom:16px}
-.logo{width:38px;height:38px;border-radius:50%;background:var(--blanco);color:var(--marino);display:grid;place-items:center;font-weight:700;font-size:13px;letter-spacing:-.5px}
-header b{font-size:18px}
-h1{font-size:30px;line-height:1.08;text-align:center;font-weight:700}
+header{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.logo{width:48px;height:48px;border-radius:50%;display:block;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 4px 12px rgba(0,0,0,.35)}
+header b{display:block;font-size:19px;line-height:1.1}header small{display:block;font-size:13px;opacity:.8;margin-top:2px}
+h1{font-size:32px;line-height:1.05;text-align:center;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.sub{text-align:center;font-size:16px;line-height:1.3;opacity:.92;margin:8px auto 0;max-width:330px;text-wrap:balance}
 h1 span{color:var(--cian)}
 .fecha{display:table;margin:10px auto 18px;background:var(--blanco);color:var(--marino);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:6px 16px}
 .panel{background:var(--blanco);color:var(--tinta);border-radius:20px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
@@ -67,11 +68,11 @@ li.sin{color:var(--gris);font-size:16px}
   <path d="M-40 760 C 120 700, 280 830, 460 720" stroke="#003B91" stroke-width="90" fill="none" opacity=".5"/>
   <path d="M-20 300 C 120 250, 280 360, 420 280" stroke="#00D5E8" stroke-width="2" fill="none" opacity=".6"/>
   <path d="M-20 640 C 140 600, 260 700, 420 620" stroke="#FF8500" stroke-width="2" fill="none" opacity=".7"/>
-  <circle cx="30" cy="40" r="34" stroke="#0879E8" stroke-width="2" fill="none" opacity=".5"/>
 </svg>
 <main>
-  <header><div class="logo">US$</div><b>Dólar Hoy Nicaragua</b></header>
-  <h1>Calculadora del <span>dólar</span> en Nicaragua</h1>
+  <header><img class="logo" src="icono.png" alt="Dólar Hoy Nicaragua" width="48" height="48"><div><b>Dólar Hoy Nicaragua</b><small>El tipo de cambio del dólar, cada mañana</small></div></header>
+  <h1>¿A cuánto está el <span>dólar</span> hoy en Nicaragua?</h1>
+  <p class="sub">Calculá cuánto te da o te cobra cada banco y financiera.</p>
   <div class="fecha" id="fecha"></div>
 
   <section class="panel">
@@ -136,7 +137,7 @@ function calcular(){
 }
 $("bv").onclick=()=>{modo="v";$("bv").setAttribute("aria-pressed","true");$("bc").setAttribute("aria-pressed","false");calcular()};
 $("bc").onclick=()=>{modo="c";$("bc").setAttribute("aria-pressed","true");$("bv").setAttribute("aria-pressed","false");calcular()};
-$("monto").oninput=calcular;$("moneda").onchange=calcular;
+$("monto").oninput=calcular;$("monto").onfocus=e=>e.target.select();$("moneda").onchange=calcular;
 if(location.hash.startsWith("#compra"))$("bc").click();else calcular();
 </script>
 </body>
