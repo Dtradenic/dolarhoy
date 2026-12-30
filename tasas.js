@@ -1,5 +1,5 @@
 const TASAS = {
-  fecha: "Martes 29 de diciembre de 2026",
+  fecha: "Miércoles 30 de diciembre de 2026",
   oficial: 36.6243,
   entidades: [
     { nombre: "Atlántida", compra: 36.45, venta: 37.12 },
